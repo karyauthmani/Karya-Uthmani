@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="dark">
+<html lang="ms" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#121e1a">
+  <meta name="theme-color" content="#fcfbf7">
   <meta name="description" content="Karya Uthmani — Terbitan baharu: Akhlak Pendukung al-Quran karya Imam Abu Bakr al-Ajurri, bersama koleksi buku makhraj dan tajwid. Pembelian melalui WhatsApp.">
   <title>Karya Uthmani</title>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('uthmani-theme')==='light'?'light':'dark'}catch{}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('uthmani-theme')==='dark'?'dark':'light'}catch{}</script>
   <link rel="stylesheet" href="styles.css">
   <script src="promotions.js" defer></script>
   <script src="script.js" defer></script>
@@ -22,35 +22,36 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 5 7 8 9 3-2 8-5 8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
   </defs></svg>
   <a class="skip-link" href="#utama">Langkau ke kandungan</a>
-  <div class="announcement">Terbitan baharu: Akhlak Pendukung al-Quran · Dapatkan sekarang</div>
+  <div class="announcement"><a href="#promosi">Lihat promosi buku</a><span aria-hidden="true"> · </span><a href="#program">Program &amp; daurah Uthmani</a></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#" aria-label="Karya Uthmani, halaman utama"><span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span><span>KARYA UTHMANI</span></a>
-      <nav aria-label="Navigasi utama"><a href="#koleksi">Buku-buku</a><a href="#promosi">Promosi</a></nav>
-      <div class="header-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mod terang" aria-pressed="true"><svg class="icon"><use id="theme-icon" href="#i-sun"/></svg></button><button class="button button-small header-contact" data-order="pertanyaan"><svg class="icon"><use href="#i-chat"/></svg>Beli di WhatsApp</button></div>
+      <nav aria-label="Navigasi utama"><a href="#koleksi">Buku-buku</a><a href="#promosi">Promosi</a><a href="#program">Program</a></nav>
+      <div class="header-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mod gelap" aria-pressed="false"><svg class="icon"><use id="theme-icon" href="#i-moon"/></svg></button><button class="button button-small header-contact" data-order="pertanyaan"><svg class="icon"><use href="#i-chat"/></svg>Beli di WhatsApp</button></div>
     </div>
   </header>
   <main id="utama">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> TERBITAN BAHARU · NOVEMBER 2026</p>
-          <h1>Akhlak<br>Pendukung<br><em>al-Quran.</em></h1>
-          <p class="hero-description">Terjemahan karya Imam Abu Bakr al-Ajurri berkaitan akhlak dan adab para pendukung al-Quran. Terokai terbitan baharu ini bersama koleksi buku Karya Uthmani.</p>
-          <div class="hero-actions">
-            <button class="button button-gold" data-order="akhlak"><svg class="icon"><use href="#i-chat"/></svg>Beli buku sekarang</button>
-            <a class="button button-ghost" href="akhlak-pendukung-al-quran.html"><svg class="icon"><use href="#i-book"/></svg>Lihat maklumat buku</a>
+    <section class="hero hero-carousel" aria-roledescription="karusel" aria-label="Sorotan Karya Uthmani">
+      <h1 class="visually-hidden">Karya Uthmani — Program, promosi dan buku baharu</h1>
+      <div class="container">
+        <div class="hero-viewport">
+          <div class="hero-track" id="hero-slides">
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 daripada 3: Program Daurah">
+              <button type="button" class="hero-poster" data-lightbox="promosi/hero-daurah-landscape.png" data-caption="Daurah Kitab Akhlaq Hamalat al-Quran · 3 Disember 2026" aria-label="Besarkan poster Program Daurah"><img src="promosi/hero-daurah-landscape.png" alt="Daurah Kitab Akhlaq Hamalat al-Quran bersama Ustaz Abu Sulaim" width="1672" height="941" fetchpriority="high"></button>
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 daripada 3: Promosi Akhir Tahun" aria-hidden="true" inert>
+              <button type="button" class="hero-poster" data-lightbox="promosi/hero-akhir-tahun-landscape.png" data-caption="Promosi Akhir Tahun 2026 · Sehingga 31 Disember 2026" aria-label="Besarkan poster Promosi Akhir Tahun"><img src="promosi/hero-akhir-tahun-landscape.png" alt="Promosi akhir tahun: Kombo Lengkap RM99 dan Kombo Tajwid RM79" width="1672" height="941" loading="lazy"></button>
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 daripada 3: Promo Buku Baharu" aria-hidden="true" inert>
+              <button type="button" class="hero-poster" data-lightbox="promosi/hero-akhlak-landscape.png" data-caption="Promo Buku Baharu · Akhlak Pendukung al-Quran" aria-label="Besarkan poster Promo Buku Baharu"><img src="promosi/hero-akhlak-landscape.png" alt="Promosi buku Akhlak Pendukung al-Quran RM30 termasuk penghantaran" width="1774" height="887" loading="lazy"></button>
+            </div>
           </div>
-          <div class="hero-note"><span class="small-book-icon"><svg class="icon"><use href="#i-chat"/></svg></span><p><strong>Pembelian adalah melalui WhatsApp.</strong><br><span>Tekan pautan untuk membuat pembelian melalui WhatsApp · RM25 (Sem.) · RM28 (Sabah/Sarawak).</span></p></div>
         </div>
-        <div class="hero-art" role="img" aria-label="Kulit buku terbitan baharu Akhlak Pendukung al-Quran.">
-          <div class="hero-glow"></div>
-          <div class="arch-pattern"></div>
-          <div class="art-topline"><span>TERBITAN BAHARU · KARYA UTHMANI</span><span>✦</span></div>
-          <div class="hero-book hero-book-front cover cover-photo" data-lightbox="buku/04 akhlak-pendukung-al-quran/gambar/kulit-depan.jpg" data-caption="Kulit hadapan · Akhlak Pendukung al-Quran"><span class="hero-price-pill">BAHARU · RM25</span><img src="buku/04 akhlak-pendukung-al-quran/gambar/kulit-depan.jpg" alt="Kulit buku Akhlak Pendukung al-Quran" width="666" height="1000"></div>
-          <div class="art-caption"><span class="caption-line"></span>Klik kulit buku untuk besarkan · Terjemahan Bahasa Melayu</div>
-        </div>
+        <div class="hero-controls" hidden><div class="hero-selectors" role="group" aria-label="Pilih slide"><button type="button" data-slide="0" aria-pressed="true" aria-controls="hero-slides" aria-label="Slide 1: Program Daurah" title="Program Daurah"><span aria-hidden="true"></span></button><button type="button" data-slide="1" aria-pressed="false" aria-controls="hero-slides" aria-label="Slide 2: Promosi Akhir Tahun" title="Promosi Akhir Tahun"><span aria-hidden="true"></span></button><button type="button" data-slide="2" aria-pressed="false" aria-controls="hero-slides" aria-label="Slide 3: Promo Buku Baharu" title="Promo Buku Baharu"><span aria-hidden="true"></span></button></div><span class="hero-counter" aria-hidden="true">1 / 3</span></div>
+        <p class="visually-hidden" data-slide-announcement aria-live="polite" aria-atomic="true"></p>
       </div>
+      <button type="button" class="hero-nav hero-nav-prev" data-slide-prev aria-label="Slide sebelumnya" hidden><span aria-hidden="true"></span></button>
+      <button type="button" class="hero-nav hero-nav-next" data-slide-next aria-label="Slide seterusnya" hidden><span aria-hidden="true"></span></button>
     </section>
     <div class="benefits"><div class="container benefits-inner benefits-whatsapp"><span><svg class="icon"><use href="#i-chat"/></svg>Pembelian adalah melalui WhatsApp. Tekan pautan pada buku pilihan untuk membuat pembelian melalui WhatsApp.</span><button class="button button-small" data-order="pertanyaan"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp sekarang</button></div></div>
     <section class="section collection container" id="koleksi">
@@ -67,6 +68,31 @@
       <div class="promotions-list" data-promotions><div class="promotion-empty"><div><span class="promotion-label">MAKLUMAT PROMOSI</span><h3>Belum ada promosi diumumkan.</h3><p>Anda masih boleh bertanya tentang harga buku dan pakej koleksi terus melalui WhatsApp.</p></div><button class="button button-outline" data-order="promosi">Tanya promosi semasa</button></div></div>
     </section>
     <section class="container bundle-section" aria-labelledby="bundle-title"><div class="bundle"><div class="bundle-art" aria-hidden="true"><div class="mini-book mini-sand mini-photo mini-landscape"><img src="buku/01 nota-mudah-makhraj/gambar/kulit-depan.jpg" alt="" loading="lazy"></div><div class="mini-book mini-blue mini-photo"><img src="buku/02 kesimpulan-makhraj/gambar/kulit-depan.jpg" alt="" loading="lazy"></div><div class="mini-book mini-rust mini-photo"><img src="buku/03 terjemahan-tajwid-al-nasyr/gambar/kulit-depan.jpg" alt="" loading="lazy"></div><div class="mini-book mini-green mini-photo"><img src="buku/04 akhlak-pendukung-al-quran/gambar/kulit-depan.jpg" alt="" loading="lazy"></div></div><div class="bundle-copy"><p class="eyebrow">LENGKAPKAN RAK ILMU ANDA</p><h2 id="bundle-title">Empat judul.<br>Satu koleksi bermakna.</h2><p>Berminat untuk membeli kesemua buku? Hubungi kami melalui WhatsApp untuk pakej koleksi empat buku.</p><button class="button button-gold" data-order="pakej"><svg class="icon"><use href="#i-chat"/></svg>Beli pakej 4 buku</button><span class="bundle-note">Pembelian dan pengesahan pakej melalui WhatsApp.</span></div></div></section>
+    <section class="container program-section section" id="program" aria-labelledby="program-title">
+      <div class="section-heading"><div><p class="eyebrow">MAJLIS ILMU UTHMANI</p><h2 id="program-title">Program &amp; daurah.</h2></div><p>Hayati akhlak pendukung al-Quran<br class="desktop-break"> bersama penterjemah buku.</p></div>
+      <article class="program-card">
+        <button type="button" class="poster-preview program-poster" data-lightbox="promosi/daurah-akhlak-2026.png" data-caption="Daurah Kitab Akhlaq Hamalat al-Quran · 3 Disember 2026" aria-label="Besarkan poster daurah"><img src="promosi/daurah-akhlak-2026.png" alt="Poster Daurah Kitab Akhlaq Hamalat al-Quran bersama Ustaz Abu Sulaim" width="1122" height="1402" loading="lazy"><span>Tekan untuk besarkan poster</span></button>
+        <div class="program-copy">
+          <p class="eyebrow" data-program-status>PENYERTAAN PERCUMA · TERBUKA KEPADA SEMUA</p>
+          <h3>Daurah Kitab<br>Akhlaq Hamalat al-Quran</h3>
+          <p class="program-subtitle">Akhlak Pendukung al-Quran · Karya al-Imam al-Ajurriy</p>
+          <p>Bersama <strong>Ustaz Abu Sulaim</strong>, penterjemah buku.</p>
+          <dl class="book-facts">
+            <div><dt>Tarikh</dt><dd><time datetime="2026-12-03">3 Disember 2026</time> · Khamis</dd></div>
+            <div><dt>Masa</dt><dd>9.00 pagi – 1.00 petang (waktu Malaysia)</dd></div>
+            <div><dt>Format</dt><dd>Hibrid: fizikal &amp; dalam talian</dd></div>
+            <div><dt>Tempat</dt><dd>Uthmani al-Quran Learning Centre, Tanah Merah</dd></div>
+            <div><dt>Dalam talian</dt><dd>Google Meet</dd></div>
+            <div><dt>Yuran</dt><dd>Percuma · Terbuka kepada semua</dd></div>
+          </dl>
+          <div class="program-actions">
+            <a class="button button-gold" href="https://forms.gle/gBdR2YRVu8qCzBV69" target="_blank" rel="noopener noreferrer" data-program-registration>Daftar melalui Google Form</a>
+            <button class="button button-outline" data-order="program-daurah">Daftar / tanya di WhatsApp</button>
+          </div>
+          <a class="text-link program-book-link" href="akhlak-pendukung-al-quran.html">Kenali buku Akhlak Pendukung al-Quran</a>
+        </div>
+      </article>
+    </section>
     <section class="purchase-section" id="pembelian" aria-labelledby="purchase-title">
       <div class="container">
         <div class="center-heading">
