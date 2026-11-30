@@ -273,7 +273,7 @@ dialog,.lightbox-dialog{overscroll-behavior:contain}
 .program-card,.promotion-card{border:1px solid transparent;border-top:1px solid transparent;box-shadow:var(--shadow-border);transition:box-shadow .18s ease-out}
 .button-promotion{background:transparent;border-color:var(--line);color:var(--green)}
 .collection .book-info>.button-outline{background:var(--green);border-color:var(--green);color:var(--bg)}
-.hero-autoplay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:84px}
+.hero-autoplay{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0}
 .hero-autoplay[hidden]{display:none}
 .hero-autoplay-icon{width:12px;height:14px;border-inline:4px solid currentColor}
 .hero-autoplay[aria-pressed=true] .hero-autoplay-icon{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
@@ -288,5 +288,5 @@ dialog,.lightbox-dialog{overscroll-behavior:contain}
   .header-contact,.hero-nav{min-width:44px;min-height:44px}
   .hero-nav{width:44px;height:44px}
   .hero-controls{padding-inline:12px;flex-wrap:wrap}
-  .hero-autoplay{min-width:92px}
+  .hero-autoplay{min-width:44px}
 }

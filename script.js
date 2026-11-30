@@ -204,7 +204,6 @@ if (heroCarousel) {
   const selectors = [...heroCarousel.querySelectorAll('[data-slide]')];
   const controls = heroCarousel.querySelector('.hero-controls');
   const autoplayButton = heroCarousel.querySelector('[data-slide-autoplay]');
-  const autoplayLabel = heroCarousel.querySelector('[data-autoplay-label]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let autoplay = !reducedMotion.matches;
@@ -224,8 +223,8 @@ if (heroCarousel) {
     const paused = userPaused || !autoplay;
     autoplayButton.hidden = !autoplay && reducedMotion.matches;
     autoplayButton.setAttribute('aria-pressed', String(userPaused));
-    autoplayButton.setAttribute('aria-label', paused ? 'Sambung pertukaran automatik' : 'Jeda pertukaran automatik');
-    autoplayLabel.textContent = paused ? 'Sambung' : 'Jeda';
+    autoplayButton.setAttribute('aria-label', paused ? 'Play auto-slide' : 'Pause auto-slide');
+    autoplayButton.title = paused ? 'Play' : 'Pause';
   }
 
   function showSlide(index, manual = false) {
