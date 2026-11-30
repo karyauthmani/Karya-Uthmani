@@ -6,7 +6,7 @@ const PROMOTIONS = [
     title: 'Promosi Akhir Tahun 2026',
     description: 'Lengkapkan koleksi makhraj, tajwid dan akhlak anda dengan pilihan kombo istimewa.',
     offer: 'Kombo bermula RM79',
-    poster: 'promosi/akhir-tahun-2026.png',
+    poster: 'promosi/akhir-tahun-2026-v2.png',
     terms: 'Stok terhad. Penghantaran percuma untuk pembelian kombo. Percuma Tahzib Sirah bernilai RM15 selagi stok masih ada.',
     startsAt: null,
     endsAt: '2027-01-01T00:00:00+08:00',
@@ -43,6 +43,6 @@ const PROMOTIONS = [
     endsAt: null,
     bookIds: ['akhlak'],
     order: 'akhlak',
-    buttonLabel: 'Tempah buku RM30'
+    buttonLabel: 'Beli buku · RM30'
   }
 ];

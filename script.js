@@ -28,22 +28,26 @@ themeToggle.addEventListener('click', () => {
 });
 updateThemeControl();
 
+function formatWhatsAppMessage(question) {
+  return `Assalamualaikum\n\n${question}\n\nTerima kasih.`;
+}
+
 function buildMessage(selection) {
   if (selection === 'program-daurah') {
-    if (Date.now() >= Date.parse('2026-12-03T13:00:00+08:00')) return 'Assalamualaikum. Saya ingin bertanya tentang Daurah Kitab Akhlaq Hamalat al-Quran bersama Ustaz Abu Sulaim yang berlangsung pada 3 Disember 2026. Terima kasih.';
-    return 'Assalamualaikum. Saya ingin mendaftar / bertanya tentang Daurah Kitab Akhlaq Hamalat al-Quran bersama Ustaz Abu Sulaim pada 3 Disember 2026, 9.00 pagi hingga 1.00 petang. Boleh bantu saya dengan penyertaan fizikal di Tanah Merah atau dalam talian melalui Google Meet? Terima kasih.';
+    if (Date.now() >= Date.parse('2026-12-03T13:00:00+08:00')) return formatWhatsAppMessage('Saya ingin bertanya tentang Daurah Kitab Akhlaq Hamalat al-Quran.');
+    return formatWhatsAppMessage('Saya ingin mendaftar Daurah Kitab Akhlaq Hamalat al-Quran pada 3 Disember 2026.');
   }
   if (selection === 'promosi') {
     const bookTitle = books[document.body.dataset.book];
-    return `Assalamualaikum. Saya ingin bertanya tentang promosi semasa ${bookTitle ? `untuk buku ${bookTitle}` : 'bagi koleksi buku Karya Uthmani'}. Boleh maklumkan tawaran, syarat dan tempoh promosi yang tersedia? Terima kasih.`;
+    return formatWhatsAppMessage(`Saya ingin bertanya tentang promosi semasa ${bookTitle ? `untuk buku “${bookTitle}”` : 'Karya Uthmani'}.`);
   }
   if (selection === 'pakej') {
-    return `Assalamualaikum. Saya berminat untuk membeli pakej koleksi empat buku Karya Uthmani:\n\n${Object.values(books).map((title, i) => `${i + 1}. ${title}`).join('\n')}\n\nBoleh maklumkan harga pakej, status stok dan cara pembelian? Terima kasih.`;
+    return formatWhatsAppMessage('Saya ingin membeli pakej koleksi empat buku Karya Uthmani.');
   }
   if (books[selection]) {
-    return `Assalamualaikum. Saya berminat untuk membuat pembelian buku:\n\n${books[selection]}\n\nBoleh maklumkan status stok dan jumlah bayaran? Terima kasih.`;
+    return formatWhatsAppMessage(`Saya ingin membeli buku “${books[selection]}”.`);
   }
-  return 'Assalamualaikum. Saya ingin membuat pembelian buku Karya Uthmani. Boleh bantu saya dengan maklumat buku, harga dan cara pembelian? Terima kasih.';
+  return formatWhatsAppMessage('Saya ingin membuat pembelian buku Karya Uthmani.');
 }
 
 const dialog = document.getElementById('order-dialog');
@@ -57,7 +61,11 @@ document.addEventListener('click', event => {
   const campaign = getActivePromotions().find(item => item.id === button.dataset.promotion);
   const option = campaign?.options?.find(item => item.id === button.dataset.option);
   const message = button.dataset.promotion
-    ? (campaign ? `Assalamualaikum. Saya berminat dengan promosi “${campaign.title}”.\n\nPilihan: ${option ? `${option.title} — ${option.price}\n${option.description}` : campaign.offer}\n\n${campaign.terms}\n\nBoleh sahkan stok dan cara pembelian? Terima kasih.` : 'Assalamualaikum. Saya ingin menyemak tawaran terkini kerana kempen yang saya lihat telah tamat. Boleh maklumkan promosi yang masih tersedia? Terima kasih.')
+    ? (campaign
+      ? formatWhatsAppMessage(option
+        ? `Saya ingin membeli ${option.title} (${option.price}) daripada promosi “${campaign.title}”.`
+        : `Saya ingin membeli melalui promosi “${campaign.title}” (${campaign.offer}).`)
+      : formatWhatsAppMessage('Saya ingin bertanya tentang promosi semasa Karya Uthmani.'))
     : buildMessage(button.dataset.order);
   if (/^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER)) {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
@@ -99,16 +107,12 @@ function renderPromotions() {
     const bookId = document.body.dataset.book;
     const campaigns = getActivePromotions().filter(campaign => !bookId || !campaign.bookIds?.length || campaign.bookIds.includes(bookId));
     const markup = campaigns.length ? campaigns.map(campaign => `
-      <article class="promotion-card">
-        ${campaign.poster ? `<button type="button" class="poster-preview" data-lightbox="${escapeHtml(campaign.poster)}" data-caption="${escapeHtml(campaign.title)}" aria-label="Besarkan poster ${escapeHtml(campaign.title)}"><img src="${escapeHtml(campaign.poster)}" alt="Poster ${escapeHtml(campaign.title)}" width="1122" height="1402" loading="lazy"><span>Tekan untuk besarkan poster</span></button>` : ''}
-        <span class="promotion-label">PROMOSI SEMASA</span>
-        <h3>${escapeHtml(campaign.title)}</h3>
-        <p>${escapeHtml(campaign.description)}</p>
-        <p class="promotion-offer">${escapeHtml(bookId && campaign.options ? campaign.options.filter(option => option.bookIds.includes(bookId)).map(option => `${option.title} ${option.price}`).join(' · ') : campaign.offer)}</p>
-        <p class="promotion-period">${escapeHtml(promotionPeriod(campaign))}</p>
-        ${campaign.terms ? `<p class="promotion-terms">${escapeHtml(campaign.terms)}</p>` : ''}
-        ${campaign.options ? `<div class="promotion-options">${campaign.options.filter(option => !bookId || option.bookIds.includes(bookId)).map(option => `<div class="promotion-option"><h4>${escapeHtml(option.title)} <strong>${escapeHtml(option.price)}</strong></h4><p class="promotion-saving">${escapeHtml(option.saving)}</p><p>${escapeHtml(option.description)}</p><button class="button" data-order="pakej" data-promotion="${escapeHtml(campaign.id)}" data-option="${escapeHtml(option.id)}">Tempah ${escapeHtml(option.title)}</button></div>`).join('')}</div>` : `<button class="button" data-order="${escapeHtml(campaign.order || 'pertanyaan')}" data-promotion="${escapeHtml(campaign.id)}">${escapeHtml(campaign.buttonLabel || 'Tanya promosi ini')}</button>`}
-      </article>`).join('') : `<div class="promotion-empty"><div><span class="promotion-label">MAKLUMAT PROMOSI</span><h3>${bookId ? 'Belum ada promosi untuk judul ini.' : 'Belum ada promosi diumumkan.'}</h3><p>Anda masih boleh bertanya tentang harga buku dan pakej koleksi terus kepada penerbit.</p></div><button class="button button-outline" data-order="promosi">Tanya promosi semasa</button></div>`;
+      <article class="promotion-card promotion-card-simple">
+        ${campaign.poster ? `<button type="button" class="poster-preview" data-lightbox="${escapeHtml(campaign.poster)}" data-caption="${escapeHtml(campaign.title)}" aria-label="Besarkan poster ${escapeHtml(campaign.title)}"><img src="${escapeHtml(campaign.poster)}" alt="Poster ${escapeHtml(campaign.title)}" width="1122" height="1402" loading="lazy"></button>` : ''}
+        <div class="promotion-actions-only">
+          ${campaign.options ? campaign.options.filter(option => !bookId || option.bookIds.includes(bookId)).map(option => `<button class="button" data-order="pakej" data-promotion="${escapeHtml(campaign.id)}" data-option="${escapeHtml(option.id)}">Beli ${escapeHtml(option.title)} · ${escapeHtml(option.price)}</button>`).join('') : `<button class="button" data-order="${escapeHtml(campaign.order || 'pertanyaan')}" data-promotion="${escapeHtml(campaign.id)}">${escapeHtml(campaign.buttonLabel || 'Beli sekarang')}</button>`}
+        </div>
+      </article>`).join('') : `<div class="promotion-empty"><button class="button button-outline" data-order="promosi">Tanya promosi semasa</button></div>`;
     if (container.dataset.rendered !== markup) {
       container.innerHTML = markup;
       container.dataset.rendered = markup;
@@ -184,7 +188,7 @@ document.addEventListener('click', event => {
   if (!trigger) return;
   ensureLightbox();
   lastLightboxTrigger = trigger;
-  lightboxImg.src = trigger.dataset.lightbox;
+  lightboxImg.src = trigger.querySelector('img')?.currentSrc || trigger.dataset.lightbox;
   lightboxImg.alt = trigger.dataset.caption || '';
   lightboxCaption.textContent = trigger.dataset.caption || '';
   lightboxDialog.showModal();

@@ -19,6 +19,10 @@
 @media(max-width:360px){.book-info .button{font-size:.875rem;flex-wrap:wrap}.catalog-book{height:190px}.catalog-book.cover-rust .cover-title{font-size:13px}.hero-book-back .cover-title{font-size:20px}.bundle-art{transform:scale(.8)}}
 .book-info h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .book-detail-link{font-size:.875rem;text-align:center;text-decoration:underline;text-underline-offset:4px;margin-bottom:14px;color:var(--green)}
+.collection .book-info{display:flex;flex-direction:column;flex:1}
+.collection .availability{margin-top:auto}
+.button-promotion{background:var(--gold);border-color:var(--gold);color:#173e35;margin-bottom:10px}
+.button-promotion:hover{background:#e2c786;border-color:#e2c786;color:#173e35}
 .promotions-section{padding-block:20px 70px;scroll-margin-top:24px}
 .promotions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .promotion-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:32px 36px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px}
@@ -91,6 +95,10 @@
 .book-card-new .book-display{box-shadow:inset 0 0 0 2px var(--gold)}
 .new-badge{position:absolute;right:14px;top:12px;z-index:2;background:#173e35;color:#f4e6bd;border:1px solid #cfad6980;border-radius:999px;padding:4px 10px;font-size:.625rem;font-weight:700;letter-spacing:.12em}
 .footer-main a[href^="mailto:"]{text-decoration:underline;text-underline-offset:4px}
+.brand-logo{flex-shrink:0;line-height:0}
+.brand-logo img{display:block;width:86px;height:86px;object-fit:contain;border-radius:6px}
+.footer-main .brand-logo img{width:76px;height:76px}
+@media(max-width:600px){.brand-logo img{width:68px;height:68px}.footer-main .brand-logo img{width:66px;height:66px}}
 .lightbox-dialog{width:min(960px,calc(100% - 32px));max-height:92dvh;overflow:auto}
 .lightbox-content{padding:24px;position:relative;text-align:center}
 .lightbox-content img{display:block;max-width:100%;max-height:74dvh;margin-inline:auto;border-radius:6px;background:#fff}
@@ -193,6 +201,9 @@
 .promotion-option p{font-size:1rem;color:var(--muted)}
 .promotion-option .promotion-saving{font-size:.9375rem;margin-bottom:12px;color:var(--green)}
 .promotion-option .button{width:100%;margin-top:18px}
+.promotion-card-simple .poster-preview{margin-bottom:20px}
+.promotion-actions-only{display:grid;gap:12px;width:100%;margin-top:auto}
+.promotion-actions-only .button{width:100%}
 .program-section{scroll-margin-top:24px}
 .program-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:42px;align-items:start;padding:32px;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;background:var(--surface)}
 .program-poster{margin:0}
@@ -205,6 +216,7 @@
 .program-book-link{display:inline-block;margin-top:22px}
 @media(max-width:850px){.program-card{grid-template-columns:1fr;gap:28px}.program-poster{max-width:520px;margin-inline:auto}}
 @media(max-width:600px){.program-card{padding:20px}.promotion-option{padding:18px}.program-actions{flex-direction:column}.program-actions .button{width:100%}.header-inner nav{gap:20px;flex-wrap:wrap}}
+@media(max-width:850px){.collection{display:block!important;visibility:visible!important;opacity:1!important}.collection .book-grid{display:grid!important}.collection .book-card{display:flex!important;visibility:visible!important;opacity:1!important}}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .hero-viewport{overflow:hidden}
 .hero-track{display:flex;transition:transform .5s ease;touch-action:pan-y pinch-zoom}
@@ -219,6 +231,7 @@
 .hero-highlight span{font-size:1rem}
 .hero-slide-note{font-size:1rem;color:var(--muted);margin-top:12px;max-width:520px}
 .hero-poster{display:block;width:min(100%,1120px);padding:0;background:none;border:0;cursor:zoom-in}
+.hero-poster picture{display:block;width:100%}
 .hero-poster img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)}
 .hero-carousel{position:relative}
 .hero-controls{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid var(--line);padding:18px 0 24px}
