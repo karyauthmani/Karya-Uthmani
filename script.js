@@ -123,7 +123,7 @@ renderPromotions();
 function updateProgramStatus() {
   const ended = Date.now() >= Date.parse('2026-12-03T13:00:00+08:00');
   document.querySelectorAll('[data-program-status]').forEach(element => {
-    element.textContent = ended ? 'PROGRAM TELAH SELESAI' : 'PENYERTAAN PERCUMA · TERBUKA KEPADA SEMUA';
+    element.textContent = ended ? 'Program telah selesai' : 'Penyertaan percuma · Terbuka kepada semua';
   });
   document.querySelectorAll('[data-program-registration]').forEach(element => { element.hidden = ended; });
   document.querySelectorAll('[data-order="program-daurah"]').forEach(element => {
@@ -131,7 +131,7 @@ function updateProgramStatus() {
   });
   const promotionEnded = Date.now() >= Date.parse('2027-01-01T00:00:00+08:00');
   document.querySelectorAll('[data-year-end-status]').forEach(element => {
-    element.textContent = promotionEnded ? 'PROMOSI AKHIR TAHUN 2026 TELAH TAMAT' : 'SEHINGGA 31 DISEMBER 2026 · STOK TERHAD';
+    element.textContent = promotionEnded ? 'Promosi akhir tahun 2026 telah tamat' : 'Sehingga 31 Disember 2026 · Stok terhad';
   });
   document.querySelectorAll('[data-year-end-offer]').forEach(element => { element.hidden = promotionEnded; });
 }
@@ -203,18 +203,29 @@ if (heroCarousel) {
   const slides = [...track.querySelectorAll('.hero-slide')];
   const selectors = [...heroCarousel.querySelectorAll('[data-slide]')];
   const controls = heroCarousel.querySelector('.hero-controls');
+  const autoplayButton = heroCarousel.querySelector('[data-slide-autoplay]');
+  const autoplayLabel = heroCarousel.querySelector('[data-autoplay-label]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let autoplay = !reducedMotion.matches;
+  let userPaused = false;
   let timer;
   let pointerStart;
   let suppressClick = false;
 
   function schedule() {
     clearTimeout(timer);
-    if (autoplay && !document.hidden && !track.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
+    if (autoplay && !userPaused && !document.hidden && !track.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
       timer = setTimeout(() => { showSlide(current + 1); schedule(); }, 7000);
     }
+  }
+
+  function updateAutoplayControl() {
+    const paused = userPaused || !autoplay;
+    autoplayButton.hidden = !autoplay && reducedMotion.matches;
+    autoplayButton.setAttribute('aria-pressed', String(userPaused));
+    autoplayButton.setAttribute('aria-label', paused ? 'Sambung pertukaran automatik' : 'Jeda pertukaran automatik');
+    autoplayLabel.textContent = paused ? 'Sambung' : 'Jeda';
   }
 
   function showSlide(index, manual = false) {
@@ -235,13 +246,22 @@ if (heroCarousel) {
   selectors.forEach((button, index) => button.addEventListener('click', () => showSlide(index, true)));
   heroCarousel.querySelector('[data-slide-prev]').addEventListener('click', () => showSlide(current - 1, true));
   heroCarousel.querySelector('[data-slide-next]').addEventListener('click', () => showSlide(current + 1, true));
+  autoplayButton.addEventListener('click', () => {
+    userPaused = !userPaused;
+    updateAutoplayControl();
+    schedule();
+  });
   // Fokus pada pautan dalam slide atau poster terbuka menjeda sementara sahaja.
   // Navigasi titik, klik Sebelum/Seterusnya dan swipe memulakan semula sela 7 saat.
   document.addEventListener('focusin', schedule);
   document.addEventListener('focusout', () => queueMicrotask(schedule));
   document.addEventListener('close', () => queueMicrotask(schedule), true);
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', () => { autoplay = !reducedMotion.matches; schedule(); });
+  reducedMotion.addEventListener('change', () => {
+    autoplay = !reducedMotion.matches;
+    updateAutoplayControl();
+    schedule();
+  });
   controls.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
@@ -268,6 +288,19 @@ if (heroCarousel) {
   }, true);
   controls.hidden = false;
   heroCarousel.querySelectorAll('.hero-nav').forEach(button => { button.hidden = false; });
+  updateAutoplayControl();
   showSlide(0);
   schedule();
+}
+
+// Tunjukkan lokasi semasa dalam navigasi halaman utama tanpa mengubah susunan kandungan.
+const sectionLinks = [...document.querySelectorAll('.header-inner nav a[href^="#"]')];
+if (sectionLinks.length && 'IntersectionObserver' in window) {
+  const observedSections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    sectionLinks.forEach(link => link.removeAttribute('aria-current'));
+    if (visible) sectionLinks.find(link => link.getAttribute('href') === `#${visible.target.id}`)?.setAttribute('aria-current', 'location');
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, .25, .5] });
+  observedSections.forEach(section => observer.observe(section));
 }
